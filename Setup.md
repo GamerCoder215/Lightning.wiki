@@ -1,3 +1,6 @@
+# Lightning Plugin
+Visit my [Spigot Page](https://www.spigotmc.org/members/gamercoder215.1229877/#resources) to see Lightning and any other plugins made by me.
+
 # Lightning API
 
 Lightning features a lightweight and small API to help with your needs.
