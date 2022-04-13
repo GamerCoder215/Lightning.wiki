@@ -518,7 +518,7 @@ Returns the World from this World's Name.
 Returns the enum from this name.
 
 #### org.bukkit.Location
-`arg1=(world\*world,x\*12,y\*63,z\*-127)` `arg3=(world\*world_nether,x\*-56,y\*23,z\*10235,yaw\*35F,pitch\*40F)
+`arg1=(world*world,x*12,y*63,z*-127)` `arg3=(world*world_nether,x*-56,y*23,z*10235,yaw*35F,pitch*40F)`
 
 Returns the location with the given world, x, y, and z (yaw and pitch if given).
 
