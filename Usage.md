@@ -467,11 +467,50 @@ Because this method returns `void`, the response will be null, but the response 
 ## API Usage
 
 ### Registering Parameters
+#### int / float / double / short / byte
+`arg0=12` `arg3=19` `arg5=5F` `arg2=12D` `arg9=126`
+Returns `12`, `19`, `5F` (float), `12D` (double) and `126`.
 
-#### `java.util.String`
-`arg0=ThisString`
+#### int[] / float[] / double[] / short[] / byte[]
+`arg0=1%2012%205%2019` `arg2=5F%2012F%201023F`
+(Separater is spaces or `%20`)
+Returns `[1, 12, 5, 19]` and `[5F, 12F, 1024F].
 
-Returns `ThisString`.
+#### boolean
+`arg0=true` `arg2=false`
+Returns `true` and `false`.
+
+#### boolean[]
+`arg1=true%20true%20false`
+Returns `[true, true, false]`
+
+#### char
+`arg1=g` `arg3=l`
+Returns `g` and `l`.
+
+#### java.util.String / char[]
+`arg0=ThisString` `arg6=Hello`
+Returns `ThisString` and `Hello` or `[T, h, i, s, S, t, r, i, n, g]` and `[H, e, l, l, o]`.
+
+#### java.util.UUID / org.bukkit.OfflinePlayer / org.bukkit.entity.Player
+`arg1=6abb44a1-e7db-4f47-a055-ce3df830c789`
+Returns `6abb44a1-e7db-4f47-a055-ce3df830c789` or the Player/OfflinePlayer with that UUID.
+
+#### org.bukkit.entity.Player (2) / org.bukkit.command.CommandSender
+`arg2=GamerCoder215` `arg3=NoobyJoob`
+Returns the **online** player with this name.
+
+#### org.bukkit.World
+`arg3=world` `arg5=world_nether`
+Returns the World from this World's Name.
+
+#### org.bukkit.material / org.bukkit.entity.SpawnCategory
+`arg5=GOLD_INGOT` `arg0=AIR` `arg2=AMBIENT`
+Returns the enum from this name.
+
+#### org.bukkit.Location
+`arg1=(world*world,x*12,y*63,z*-127)` `arg3=(world*world_nether,x*-56,y*23,z*10235,yaw*35F,pitch*40F)
+Returns the location with the given world, x, y, and z (yaw and pitch if given).
 
 ### Registering Custom Parameters
 You can register custom parameters with the Lightning API. See `Setup` if you need to learn how to install.
