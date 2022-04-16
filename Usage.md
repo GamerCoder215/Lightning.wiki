@@ -4,13 +4,13 @@ Learn how to use Lightning and the Lightning Developer API.
 ## Plugin Usage
 Lightning is a reflection-based API, meaning you need to call methods from the [Spigot API](https://hub.spigotmc.org/javadocs/spigot/) formatted like a URL.
 
-We will be using `localhost:25565` as an example IP (you can change the port/IP as you wish). 
+We will be using `localhost:30335` (default port) as an example IP (you can change the port/IP as you wish). 
 
 ### Example URLs & Response
 Example URL #1
 
 ```
-https://localhost:25565/class/org/bukkit/event/player/PlayerEvent
+https://localhost:30335/class/org/bukkit/event/player/PlayerEvent
 ```
 
 <details>
@@ -123,7 +123,7 @@ https://localhost:25565/class/org/bukkit/event/player/PlayerEvent
 
 Example URL #2
 ```
-https://localhost:25565/method/org/bukkit/Bukkit?method=methodThatDoesntExist&arg0=Hello
+https://localhost:30335/method/org/bukkit/Bukkit?method=methodThatDoesntExist&arg0=Hello
 ```
 
 <details>
@@ -492,10 +492,18 @@ Returns `[true, true, false]`
 `arg1=g` `arg3=l`
 Returns `g` and `l`.
 
-#### java.util.String / char[]
+#### java.util.String / char[] / net.md_5.bungee.api.chat.BaseComponent / net.md_5.bungee.api.TextComponent
 `arg0=ThisString` `arg6=Hello`
 
-Returns `ThisString` and `Hello` or `[T, h, i, s, S, t, r, i, n, g]` and `[H, e, l, l, o]`.
+Returns `ThisString` and `Hello` or `[T, h, i, s, S, t, r, i, n, g]` and `[H, e, l, l, o]`. Can also return TextComponent/BaseComponent versions of this string.
+
+Color coding formatting uses the `&` encoded in URL (%26).
+
+Example: `arg3=%26aThis%20Is%20Green`
+
+For spaces, use the `+` encoded character (%2B) (Case Sensitive).
+
+Example: `arg1=This%2BHas%2BSpaces` `arg3=%26bColor%2BWith%2BSpaces`
 
 #### java.util.UUID / org.bukkit.OfflinePlayer / org.bukkit.entity.Player
 `arg1=6abb44a1-e7db-4f47-a055-ce3df830c789`
@@ -512,8 +520,8 @@ Returns the **online** player with this name.
 
 Returns the World from this World's Name.
 
-#### org.bukkit.material / org.bukkit.entity.SpawnCategory
-`arg5=GOLD_INGOT` `arg0=AIR` `arg2=AMBIENT`
+#### org.bukkit.Material / org.bukkit.entity.SpawnCategory / org.bukkit.Particle
+`arg5=GOLD_INGOT` `arg0=AIR` `arg2=AMBIENT` `arg4=BLOCK_DUST`
 
 Returns the enum from this name.
 
@@ -523,4 +531,32 @@ Returns the enum from this name.
 Returns the location with the given world, x, y, and z (yaw and pitch if given).
 
 ### Registering Custom Parameters
-You can register custom parameters with the Lightning API. See `Setup` if you need to learn how to install.
+You can register custom parameters with the Lightning API. See `Setup` if you need to learn how to install it.
+
+Example:
+
+```java
+public class Tea {
+  
+  private final String type;
+  
+  public Tea(String type) {
+    this.type = type;
+  }
+
+  //...
+}
+```
+
+To register your class (Example shown above), call `registerParameter()` in your onEnable() or any other initializer that would be before a request.
+
+Your class has to be constructible from a formatted string. You can look above for examples.
+
+```java
+import me.gamercoder215.lightning.Lightning;
+
+public void onEnable() {
+  Lightning.registerParameter(Tea.class, s -> { return new Tea(s); });
+}
+```
+In the example above, any methods that require the `Tea` argument or calling methods that require an instance of `Tea` will parse the string given into a Tea object.
