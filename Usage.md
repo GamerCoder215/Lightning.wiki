@@ -451,7 +451,7 @@ The `field` parameter will be prioritized, only one or the other is permitted. I
 ### Formatting Arguments
 To execute methods (`/method/` endpoint), you need to format the arguments as shown in HTTP.
 
-Example URL: `/method/org/bukkit/entity/Player?method=sendMessage&instance=GamerCoder215&arg0=Sent%20From%20Lightning`
+Example URL: `/method/org/bukkit/entity/Player?method=sendMessage&instance=GamerCoder215&arg0=%26bSent%20From%20Lightning`
 
 #### `method` parameter
 The `method` parameter tells which method to execute.
@@ -461,6 +461,8 @@ The `instance` parameter tells a way of how to get the instance of the player. M
 
 #### `arg[i]` parameter
 The `arg[i]` parameter is the arguments inside of the method itself. In this case, the first parameter is a string to send the message, and in computer terms, 0 comes first, so the first argument is `arg0`, which is the message to be sent. This argument is not required for methods that do not required any parameters.
+
+`%20` will be replaced with spaces, and `%26` will be replaced with `&` for Minecraft color codes.
 
 Because this method returns `void`, the response will be null, but the response code `200` representing success.
 
