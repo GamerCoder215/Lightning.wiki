@@ -466,7 +466,9 @@ Because this method returns `void`, the response will be null, but the response 
 
 ## API Usage
 
-### Registering Parameters
+### Parsing Parameters from URL
+These objects/primitives are pre-registered within the plugin. See below on how to register your own types.
+
 #### int / float / double / short / byte
 `arg0=12` `arg3=19` `arg5=5F` `arg2=12D` `arg9=126`
 
